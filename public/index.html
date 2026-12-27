@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hudson Software Studio — Visual Workflow Suites for Modern Professionals</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="siteNav"></div>
+
+  <!-- BRIGHT PHOTO-BACKED HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill pill-blue"><span class="dot-live"></span> Built by Industry Operators • Save Up to 20%</span>
+        <h1>Paperwork finished in <span class="grad">60 seconds.</span></h1>
+        <p class="lead">
+          Dedicated workflow suites crafted for real estate brokerages, contractors, creative agencies, and hospitality teams—designed by people who lived the work.
+        </p>
+        <div class="row">
+          <a href="#industries" class="btn btn-primary btn-lg">
+            Explore Your Industry
+            <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+          </a>
+          <a href="/pricing" class="btn btn-secondary btn-lg">Build Custom Bundle</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div><strong class="nums">17</strong><span>Ready-to-use tools</span></div>
+          <div><strong class="nums">4</strong><span>Industry suites</span></div>
+          <div><strong class="nums">20%</strong><span>Bundle discount</span></div>
+        </div>
+      </div>
+
+      <!-- CINEMATIC MOTION PHOTO + LIVE FLOATING UI PREVIEW -->
+      <div class="showcase-window">
+        <div class="showcase-top">
+          <div class="win-dots"><i style="background:#fca5a5;"></i><i style="background:#fcd34d;"></i><i style="background:#6ee7b7;"></i></div>
+          <span style="font-size:12px;font-weight:600;color:var(--subtle);">Live Industry Preview</span>
+          <span class="pill pill-emerald" style="padding:2px 9px;font-size:11px;">Client-Ready</span>
+        </div>
+        <div class="showcase-tabs">
+          <button class="s-tab active" onclick="showPreview('re',this)">Real Estate</button>
+          <button class="s-tab" onclick="showPreview('trade',this)">Contractors</button>
+          <button class="s-tab" onclick="showPreview('agency',this)">Agencies</button>
+          <button class="s-tab" onclick="showPreview('hosp',this)">Hospitality</button>
+        </div>
+        <div class="showcase-canvas" id="heroPreview"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 VISUAL INDUSTRY PHOTO CARDS — EACH OPENS ITS OWN DEDICATED PAGE -->
+  <section id="industries" class="section">
+    <div class="container">
+      <div class="sec-head" style="margin-bottom:34px;">
+        <span class="pill pill-blue">Dedicated Industry Suites</span>
+        <h2>Select your profession to open your suite</h2>
+        <p>Every industry has its own dedicated workspace, tailored deliverables, and built-in bundle savings.</p>
+      </div>
+
+      <div class="photo-grid-4">
+        <a href="/industries/real-estate" class="industry-photo-card">
+          <img src="/images/suite-realestate.jpg" alt="NYC Real Estate & Brokerages" />
+          <div class="industry-photo-overlay">
+            <div class="between"><span class="pill pill-emerald" style="background:rgba(255,255,255,0.94);">5 Tools • 20% Off</span></div>
+            <div>
+              <h3>Real Estate</h3>
+              <span class="sub">Open Real Estate Suite →</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="/industries/contractors" class="industry-photo-card">
+          <img src="/images/suite-contractors.jpg" alt="Contractors & Skilled Trades" />
+          <div class="industry-photo-overlay">
+            <div class="between"><span class="pill pill-amber" style="background:rgba(255,255,255,0.94);">5 Tools • 20% Off</span></div>
+            <div>
+              <h3>Contractors</h3>
+              <span class="sub">Open Contractor Suite →</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="/industries/agencies" class="industry-photo-card">
+          <img src="/images/suite-agencies.jpg" alt="Creative Agencies & Studios" />
+          <div class="industry-photo-overlay">
+            <div class="between"><span class="pill pill-blue" style="background:rgba(255,255,255,0.94);">5 Tools • 20% Off</span></div>
+            <div>
+              <h3>Agencies &amp; Design</h3>
+              <span class="sub">Open Agency Suite →</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="/industries/hospitality" class="industry-photo-card">
+          <img src="/images/suite-hospitality.jpg" alt="Hospitality, Med-Spas & Wellness" />
+          <div class="industry-photo-overlay">
+            <div class="between"><span class="pill pill-emerald" style="background:rgba(255,255,255,0.94);">4 Tools • 15% Off</span></div>
+            <div>
+              <h3>Hospitality &amp; Spas</h3>
+              <span class="sub">Open Hospitality Suite →</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPACT VISUAL TIME-SAVED PROOF -->
+  <section class="section section-tint" style="padding:64px 0;">
+    <div class="container">
+      <div class="sec-head" style="margin-bottom:32px;">
+        <span class="pill pill-emerald">Fast Visible Payoff</span>
+        <h2>From hours of admin to one click</h2>
+      </div>
+      <div class="impact-grid">
+        <a href="/industries/real-estate" class="impact-card">
+          <span class="pill pill-blue">Real Estate</span>
+          <div class="impact-big nums">60 sec</div>
+          <div style="font-weight:700;font-size:15px;">Listing + PDF Flyer</div>
+          <div class="impact-compare"><span>Before: 3 hrs</span><strong style="color:var(--emerald);">98% faster</strong></div>
+          <div class="bar-track"><div class="bar-fill" style="width:96%;"></div></div>
+        </a>
+        <a href="/industries/contractors" class="impact-card">
+          <span class="pill pill-amber">Contractors</span>
+          <div class="impact-big nums">28 sec</div>
+          <div style="font-weight:700;font-size:15px;">Truck Invoice Link</div>
+          <div class="impact-compare"><span>Before: 20 min</span><strong style="color:var(--emerald);">Paid same day</strong></div>
+          <div class="bar-track"><div class="bar-fill" style="width:94%;"></div></div>
+        </a>
+        <a href="/industries/agencies" class="impact-card">
+          <span class="pill pill-blue">Agencies</span>
+          <div class="impact-big nums">2 min</div>
+          <div style="font-weight:700;font-size:15px;">Client Welcome PDF</div>
+          <div class="impact-compare"><span>Before: 3 hrs</span><strong style="color:var(--emerald);">Polished Day 1</strong></div>
+          <div class="bar-track"><div class="bar-fill" style="width:92%;"></div></div>
+        </a>
+        <a href="/industries/hospitality" class="impact-card">
+          <span class="pill pill-emerald">Med-Spas &amp; Salons</span>
+          <div class="impact-big nums">$295+</div>
+          <div style="font-weight:700;font-size:15px;">Recovered Per Slot</div>
+          <div class="impact-compare"><span>Empty chair: $0</span><strong style="color:var(--emerald);">Instant VIP fill</strong></div>
+          <div class="bar-track"><div class="bar-fill" style="width:90%;"></div></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPACT TWO-PATH NEXT STEP (NO BLOATED LONG FORM ON HOME) -->
+  <section class="section" style="padding:68px 0;">
+    <div class="container">
+      <div class="grid-2">
+        <div class="cta-card" style="padding:34px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <span class="pill pill-emerald">Save 10% to 20%</span>
+            <h2 style="margin:12px 0 8px;font-size:28px;">Mix &amp; match any of our 17 tools</h2>
+            <p class="muted" style="font-size:15px;margin:0 0 22px;">Need tools across two different departments? Build a custom stack with automatic multi-app discounts and 2 months free on annual billing.</p>
+          </div>
+          <div>
+            <a href="/pricing" class="btn btn-primary btn-lg">Open Bundle Builder →</a>
+          </div>
+        </div>
+
+        <div class="sample-photo-box" style="min-height:290px;">
+          <img src="/images/hero-studio.jpg" alt="Hudson Software Studio NYC Workspace" />
+          <div class="sample-photo-caption">
+            <div class="between" style="align-items:flex-end;">
+              <div style="max-width:300px;">
+                <span class="pill pill-blue" style="margin-bottom:6px;">Zero-Risk Preview</span>
+                <strong style="display:block;font-size:17px;margin-bottom:4px;">Test us on one real project free</strong>
+                <span class="muted">We'll turn one of your listings, vendor bids, or briefs into a finished sample within 24 hours.</span>
+              </div>
+              <a href="/sample" class="btn btn-primary btn-sm">Request Sample →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="siteFooter"></div>
+
+  <script src="/site-chrome.js"></script>
+  <script>
+    const PREVIEWS = {
+      re: `<div class="hero-photo-stage">
+             <img src="/images/suite-realestate.jpg" alt="Luxury NYC Residence" />
+             <div class="hero-photo-scrim"></div>
+             <div class="floating-glass">
+               <div class="between" style="margin-bottom:6px;">
+                 <strong style="font-size:15px;">247 Bergen St, Apt 4A • $1,425,000</strong>
+                 <span class="pill pill-emerald" style="font-size:11px;">Fair Housing Verified</span>
+               </div>
+               <div class="between">
+                 <div class="row" style="gap:6px;">
+                   <span class="pill pill-blue">StreetEasy Copy</span>
+                   <span class="pill pill-emerald">1-Page PDF Flyer</span>
+                 </div>
+                 <a href="/industries/real-estate" style="font-size:12px;font-weight:700;color:var(--brand);">Explore Suite →</a>
+               </div>
+             </div>
+           </div>`,
+      trade: `<div class="hero-photo-stage">
+                <img src="/images/suite-contractors.jpg" alt="General Contractor Kitchen Remodel" />
+                <div class="hero-photo-scrim"></div>
+                <div class="floating-glass">
+                  <div class="between" style="margin-bottom:6px;">
+                    <strong style="font-size:15px;">Invoice #INV-1042 — Elena Alvarez</strong>
+                    <span class="pill pill-emerald" style="font-size:11px;">Stripe Link Sent</span>
+                  </div>
+                  <div class="between">
+                    <span class="muted">Dictated from the truck • <strong class="nums" style="color:var(--brand-deep);">$383.24 Paid</strong></span>
+                    <a href="/industries/contractors" style="font-size:12px;font-weight:700;color:var(--brand);">Explore Suite →</a>
+                  </div>
+                </div>
+              </div>`,
+      agency: `<div class="hero-photo-stage">
+                 <img src="/images/suite-agencies.jpg" alt="Boutique NYC Creative Agency" />
+                 <div class="hero-photo-scrim"></div>
+                 <div class="floating-glass">
+                   <div class="between" style="margin-bottom:6px;">
+                     <strong style="font-size:15px;">Luminary Brand Voice — 98% Match</strong>
+                     <span class="pill pill-blue" style="font-size:11px;">14 Client Profiles</span>
+                   </div>
+                   <div class="between">
+                     <span class="muted">Off-brand phrases polished in 1 click.</span>
+                     <a href="/industries/agencies" style="font-size:12px;font-weight:700;color:var(--brand);">Explore Suite →</a>
+                   </div>
+                 </div>
+               </div>`,
+      hosp: `<div class="hero-photo-stage">
+               <img src="/images/suite-hospitality.jpg" alt="Luxury NYC Med-Spa & Wellness Lounge" />
+               <div class="hero-photo-scrim"></div>
+               <div class="floating-glass">
+                 <div class="between" style="margin-bottom:6px;">
+                   <strong style="font-size:15px;">2:00 PM HydraFacial Auto-Filled</strong>
+                   <span class="pill pill-emerald" style="font-size:11px;">+$295 Recovered</span>
+                 </div>
+                 <div class="between">
+                   <span class="muted">VIP waitlist claimed cancelled slot in 19 sec.</span>
+                   <a href="/industries/hospitality" style="font-size:12px;font-weight:700;color:var(--brand);">Explore Suite →</a>
+                 </div>
+               </div>
+             </div>`
+    };
+
+    window.showPreview = (k, btn) => {
+      document.getElementById('heroPreview').innerHTML = PREVIEWS[k];
+      if (btn) {
+        btn.parentElement.querySelectorAll('.s-tab').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+    };
+    showPreview('re');
+  </script>
+</body>
+</html>

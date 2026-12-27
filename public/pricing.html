@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build Your Custom Bundle — Hudson Software Studio</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="siteNav"></div>
+
+  <section class="ind-hero" style="padding:44px 0 46px;">
+    <div class="container">
+      <div class="breadcrumb"><a href="/">Home</a> <span>/</span> <strong style="color:var(--text);">Build a Bundle</strong></div>
+      <div class="between" style="align-items:flex-end;">
+        <div style="max-width:640px;">
+          <span class="pill pill-emerald"><span class="dot-live"></span> Mix &amp; Match Savings • 10% to 20% Off</span>
+          <h1 style="margin:12px 0 10px;">Build the exact workflow stack your team needs.</h1>
+          <p class="muted" style="font-size:16px;margin:0;">Start with a curated industry package or pick any combination of our 17 tools. Discounts apply automatically at 2, 3+, and 5+ tools.</p>
+        </div>
+        <div class="row" id="quickSuitePills"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding:52px 0 80px;background:var(--bg-soft);">
+    <div class="container">
+      <div class="builder-grid">
+        <div>
+          <div class="filter-bar">
+            <button class="filter-chip active" onclick="filterCatalog('all',this)">All 17 Tools</button>
+            <button class="filter-chip" onclick="filterCatalog('realestate',this)">Real Estate</button>
+            <button class="filter-chip" onclick="filterCatalog('contractors',this)">Contractors</button>
+            <button class="filter-chip" onclick="filterCatalog('agencies',this)">Agencies</button>
+            <button class="filter-chip" onclick="filterCatalog('hospitality',this)">Hospitality</button>
+          </div>
+          <div class="grid-2" id="builderCatalog"></div>
+        </div>
+
+        <div class="sticky-checkout">
+          <div class="between" style="margin-bottom:14px;">
+            <h3 style="margin:0;font-size:19px;">Your Bundle</h3>
+            <span class="pill pill-emerald" id="saveBadge">Save 20%</span>
+          </div>
+
+          <div class="billing-switch">
+            <button type="button" class="billing-opt active" id="optMonthly" onclick="setBilling('monthly')">Monthly</button>
+            <button type="button" class="billing-opt" id="optAnnual" onclick="setBilling('annual')">Annual (2 Mos Free)</button>
+          </div>
+
+          <div id="bundleSummary"></div>
+          <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
+
+          <form id="subForm">
+            <div class="field"><label>Full Name *</label><input name="name" required placeholder="Alex Rivera" /></div>
+            <div class="field"><label>Company</label><input name="company" placeholder="Your Business Name" /></div>
+            <div class="field"><label>Work Email *</label><input name="email" type="email" required placeholder="alex@company.com" /></div>
+            <div class="field"><label>Create Password *</label><input name="password" type="password" required placeholder="Choose a password" /></div>
+            <button type="submit" class="btn btn-primary" style="width:100%;padding:13px;">Start My Subscription →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="siteFooter"></div>
+
+  <script src="/site-chrome.js"></script>
+  <script>
+    let DATA = null;
+    let CAT_FILTER = 'all';
+    let BILLING_CYCLE = 'monthly';
+    let SELECTED_IDS = ['app_02', 'app_06', 'app_09', 'app_10', 'app_14'];
+    const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    async function init() {
+      DATA = await (await fetch('/api/catalog')).json();
+      const params = new URLSearchParams(location.search);
+      const suiteParam = params.get('suite');
+      if (suiteParam) {
+        const s = DATA.suites.find((x) => x.id === suiteParam);
+        if (s) SELECTED_IDS = [...s.appIds];
+      }
+
+      document.getElementById('quickSuitePills').innerHTML = DATA.suites.map((s) => `
+        <button type="button" class="btn btn-secondary btn-sm" onclick="loadSuite('${s.id}')">${esc(s.name.replace(' Suite', '').replace('NYC ', ''))}</button>
+      `).join('');
+
+      renderBuilderCatalog();
+      await updateBundleQuote();
+    }
+
+    window.loadSuite = (id) => {
+      const s = DATA.suites.find((x) => x.id === id);
+      if (!s) return;
+      SELECTED_IDS = [...s.appIds];
+      renderBuilderCatalog();
+      updateBundleQuote();
+    };
+
+    window.filterCatalog = (cat, btn) => {
+      CAT_FILTER = cat;
+      document.querySelectorAll('.filter-chip').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderBuilderCatalog();
+    };
+
+    function renderBuilderCatalog() {
+      const list = CAT_FILTER === 'all' ? DATA.catalog : DATA.catalog.filter((a) => a.suite === CAT_FILTER);
+      document.getElementById('builderCatalog').innerHTML = list.map((a) => {
+        const sel = SELECTED_IDS.includes(a.id);
+        return `
+          <div class="app-pick ${sel ? 'selected' : ''}" onclick="toggleApp('${a.id}')">
+            <div class="between" style="align-items:flex-start;">
+              <div class="row" style="gap:10px;align-items:flex-start;flex-wrap:nowrap;">
+                <span class="chk-box">${sel ? '<svg class="ico" viewBox="0 0 24 24" style="width:12px;height:12px;"><polyline points="20 6 9 17 4 12"/></svg>' : ''}</span>
+                <div>
+                  <strong style="font-size:14px;display:block;line-height:1.25;">${esc(a.name)}</strong>
+                  <div class="muted" style="font-size:12px;margin-top:3px;">${esc(a.tagline)}</div>
+                </div>
+              </div>
+              <span class="nums" style="font-weight:700;font-size:13px;white-space:nowrap;">$${a.price}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.toggleApp = (id) => {
+      if (SELECTED_IDS.includes(id)) SELECTED_IDS = SELECTED_IDS.filter((x) => x !== id);
+      else SELECTED_IDS.push(id);
+      renderBuilderCatalog();
+      updateBundleQuote();
+    };
+
+    window.setBilling = (cycle) => {
+      BILLING_CYCLE = cycle;
+      document.getElementById('optMonthly').classList.toggle('active', cycle === 'monthly');
+      document.getElementById('optAnnual').classList.toggle('active', cycle === 'annual');
+      updateBundleQuote();
+    };
+
+    async function updateBundleQuote() {
+      const q = await (await fetch('/api/quote-bundle', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ appIds: SELECTED_IDS, billingCycle: BILLING_CYCLE })
+      })).json();
+      document.getElementById('saveBadge').textContent = q.discountPct ? `Save ${q.discountPct}%` : 'Pick 2+ to Save';
+      if (!q.count) {
+        document.getElementById('bundleSummary').innerHTML = '<p class="muted">Select one or more tools to see your monthly total.</p>';
+        return;
+      }
+      const isAnnual = BILLING_CYCLE === 'annual';
+      document.getElementById('bundleSummary').innerHTML = `
+        <div class="between muted"><span>${q.count} Selected Tool(s)</span><span class="nums">$${q.rawMonthly.toFixed(2)}/mo</span></div>
+        ${q.savingsMonthly > 0 ? `<div class="between" style="color:var(--emerald);font-size:13px;font-weight:700;margin-top:6px;"><span>Bundle Savings (${q.discountPct}%)</span><span class="nums">-$${q.savingsMonthly.toFixed(2)}/mo</span></div>` : ''}
+        <div class="between" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);font-size:26px;font-weight:800;">
+          <span style="font-size:15px;">${isAnnual ? 'Effective / Mo' : 'Monthly Total'}</span>
+          <span class="nums" style="color:var(--brand-deep);">$${isAnnual ? q.effectiveMonthlyAnnual.toFixed(2) : q.discountedMonthly.toFixed(2)}</span>
+        </div>
+        ${isAnnual ? `<div class="muted" style="text-align:right;margin-top:2px;">Billed $${q.annualTotal.toFixed(2)}/yr (2 months free)</div>` : ''}
+      `;
+    }
+
+    document.getElementById('subForm').onsubmit = async (e) => {
+      e.preventDefault();
+      if (!SELECTED_IDS.length) return alert('Select at least 1 tool for your bundle.');
+      const fd = Object.fromEntries(new FormData(e.target).entries());
+      const res = await fetch('/api/auth/signup', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...fd, appIds: SELECTED_IDS, billingCycle: BILLING_CYCLE })
+      });
+      const j = await res.json();
+      if (!res.ok) return alert(j.error);
+      location.href = '/portal';
+    };
+
+    init();
+  </script>
+</body>
+</html>
