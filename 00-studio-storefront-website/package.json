@@ -1,0 +1,13 @@
+{
+  "name": "hudson-software-studio",
+  "version": "1.0.0",
+  "description": "Hudson Software Studio — Public SaaS Storefront, Industry Bundles & Server-Side Subscription Gatekeeper",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

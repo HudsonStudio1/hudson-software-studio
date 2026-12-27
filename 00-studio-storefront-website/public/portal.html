@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Workspace — Hudson Software Studio</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body style="background:var(--bg-soft);">
+  <div id="siteNav"></div>
+
+  <main class="container" style="padding:40px 28px 80px;" id="portalMain">
+    <div class="card"><p class="muted">Loading your workspace...</p></div>
+  </main>
+
+  <script src="/site-chrome.js"></script>
+  <script>
+    const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    async function load() {
+      const data = await (await fetch('/api/catalog')).json();
+      const u = data.currentUser;
+      const root = document.getElementById('portalMain');
+
+      if (!u) {
+        root.innerHTML = `
+          <div class="card" style="max-width:450px;margin:32px auto;box-shadow:var(--shadow-lg);">
+            <span class="pill pill-blue">Member Sign In</span>
+            <h1 style="margin:12px 0 6px;font-size:26px;">Welcome back</h1>
+            <p class="muted" style="margin:0 0 22px;">Sign in to open your licensed Hudson Studio tools.</p>
+            <form id="loginForm">
+              <div class="field"><label>Work Email</label><input name="email" value="demo@realestate.nyc" required /></div>
+              <div class="field"><label>Password</label><input name="password" type="password" value="demo1234" required /></div>
+              <button type="submit" class="btn btn-primary" style="width:100%;padding:13px;">Sign In →</button>
+            </form>
+            <div style="text-align:center;margin-top:16px;font-size:13px;" class="muted">
+              New to Hudson Studio? <a href="/pricing" style="color:var(--brand);font-weight:600;">Build a bundle →</a>
+            </div>
+          </div>`;
+        document.getElementById('loginForm').onsubmit = async (e) => {
+          e.preventDefault();
+          const res = await fetch('/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(e.target).entries())) });
+          const j = await res.json();
+          if (!res.ok) return alert(j.error);
+          load();
+        };
+        return;
+      }
+
+      const active = u.stripeStatus === 'active';
+      root.innerHTML = `
+        <div class="card" style="margin-bottom:26px;background:linear-gradient(135deg,#eff6ff 0%,#ffffff 60%,#ecfdf5 100%);border-color:#dbeafe;">
+          <div class="between">
+            <div>
+              <span class="pill ${active ? 'pill-emerald' : 'pill-rose'}">${active ? '<span class="dot-live"></span> Active Plan' : 'Billing Attention Required'}</span>
+              <h1 style="margin:10px 0 4px;font-size:28px;">Welcome, ${esc(u.name)}</h1>
+              <div class="muted">${esc(u.company)} • <strong>${esc(u.bundleName)}</strong> • ${u.appIds.length} active tool(s)</div>
+            </div>
+            <div class="row">
+              <a href="/pricing" class="btn btn-secondary btn-sm">Add More Tools</a>
+              <button class="btn btn-secondary btn-sm" onclick="logout()">Sign Out</button>
+            </div>
+          </div>
+          ${!active ? `
+            <div style="margin-top:16px;background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;padding:14px 16px;border-radius:12px;font-size:14px;">
+              <strong>Subscription Paused:</strong> Please update your payment method to reactivate access to your tools.
+            </div>
+          ` : ''}
+        </div>
+
+        <h2 style="margin:0 0 16px;font-size:20px;">Your Licensed Tools</h2>
+        <div class="grid-3" style="margin-bottom:32px;">
+          ${data.catalog.filter((a) => u.appIds.includes(a.id)).map((a) => `
+            <div class="card" style="padding:22px;display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div class="between" style="margin-bottom:10px;">
+                  <span class="pill ${active ? 'pill-emerald' : 'pill-rose'}">${active ? 'Ready' : 'Paused'}</span>
+                </div>
+                <h3 style="margin:0 0 6px;font-size:18px;">${esc(a.name)}</h3>
+                <p class="muted" style="margin:0 0 18px;">${esc(a.tagline)}</p>
+              </div>
+              <button class="btn ${active ? 'btn-primary' : 'btn-secondary'} btn-sm" style="width:100%;" onclick="tryLaunch('${a.id}')">
+                ${active ? 'Open Workspace →' : 'Reactivate Plan to Open'}
+              </button>
+            </div>
+          `).join('')}
+        </div>
+
+        <h2 style="margin:0 0 14px;font-size:18px;color:var(--muted);">Add-On Tools Available (Save Up to 20%)</h2>
+        <div class="grid-3">
+          ${data.catalog.filter((a) => !u.appIds.includes(a.id)).slice(0, 6).map((a) => `
+            <div class="card" style="padding:20px;background:#ffffff;opacity:0.9;">
+              <div class="between" style="margin-bottom:8px;">
+                <span class="pill pill-slate">Add-On</span>
+                <span class="nums muted" style="font-weight:700;">$${a.price}/mo</span>
+              </div>
+              <h3 style="margin:0 0 4px;font-size:16px;">${esc(a.name)}</h3>
+              <p class="muted" style="margin:0 0 14px;">${esc(a.tagline)}</p>
+              <a href="/pricing" class="btn btn-secondary btn-sm" style="width:100%;">Add to Bundle</a>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    window.tryLaunch = async (appId) => {
+      const res = await fetch('/api/protected/launch', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ appId })
+      });
+      const j = await res.json();
+      if (!res.ok) return alert(j.error);
+      location.href = j.launchUrl;
+    };
+
+    window.logout = async () => { await fetch('/api/auth/logout', { method: 'POST' }); load(); };
+    load();
+  </script>
+</body>
+</html>
